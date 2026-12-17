@@ -1,0 +1,88 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "ISG Web – Stiebel Eltron & Tecalor",
+        "data": {
+          "host": "IP-Adresse des ISG"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unter dieser Adresse antwortet kein Gerät. IP-Adresse prüfen und ob die ISG-Weboberfläche im Browser erreichbar ist.",
+      "not_isg": "Unter dieser Adresse antwortet ein Gerät, aber es sieht nicht nach einer ISG-Weboberfläche aus.",
+      "required": "Bitte eine IP-Adresse eingeben."
+    },
+    "abort": {
+      "already_configured": "Dieses ISG ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "pages": {
+        "title": "ISG-Seiten auswählen",
+        "description": "Welche Einstellungsseiten des ISG sollen in Home Assistant erscheinen? Jede Seite wird ein eigenes Gerät. Abgewählte Seiten verschwinden nach dem Speichern; ihre Entitäten bleiben als 'nicht mehr bereitgestellt' in der Liste und können dort gelöscht werden. Info-Werte und Zeitprogramme sind immer dabei.",
+        "data": {
+          "pages": "Seiten",
+          "extra_pages": "Weitere Seiten (nur für Experten, Code wie 4,0,4)",
+          "auto_discover_enabled": "Seiten beim Start automatisch einlesen",
+          "auto_discover_persist": "Eingelesene Seiten speichern (Fallback, wenn das ISG beim Start nicht erreichbar ist)"
+        }
+      }
+    },
+    "error": {
+      "no_pages": "Bitte mindestens eine Seite auswählen."
+    }
+  },
+  "issues": {
+    "isg_unreachable": {
+      "title": "ISG nicht erreichbar",
+      "description": "Das ISG unter {host} antwortet seit etwa {minutes} Minuten nicht. Die Werte der Integration sind solange 'nicht verfügbar'. Prüfe, ob das ISG Strom und Netzwerk hat (http://{host}). Der Hinweis verschwindet von selbst, sobald das ISG wieder antwortet."
+    }
+  },
+  "services": {
+    "set_time_program": {
+      "name": "Zeitprogramm setzen",
+      "description": "Setzt die Zeitfenster eines ISG-Zeitprogramms für einen oder mehrere Wochentage. Danach wird nachgelesen, ob das ISG die Zeiten übernommen hat.",
+      "fields": {
+        "program": {
+          "name": "Programm",
+          "description": "Welches Zeitprogramm"
+        },
+        "days": {
+          "name": "Wochentage",
+          "description": "Für welche Tage die Zeiten gelten"
+        },
+        "windows": {
+          "name": "Zeitfenster",
+          "description": "Bis zu 3 Fenster in Viertelstunden, z. B. 06:00-09:00, 12:00-15:00; 'aus' für keine Freigabe"
+        },
+        "config_entry_id": {
+          "name": "ISG",
+          "description": "Nur nötig, wenn mehrere ISG eingebunden sind"
+        }
+      }
+    }
+  },
+  "selector": {
+    "program": {
+      "options": {
+        "heizen_hk1": "Heizen HK1",
+        "heizen_hk2": "Heizen HK2",
+        "warmwasser": "Warmwasser",
+        "luefter": "Lüfter"
+      }
+    },
+    "days": {
+      "options": {
+        "mo": "Montag",
+        "di": "Dienstag",
+        "mi": "Mittwoch",
+        "do": "Donnerstag",
+        "fr": "Freitag",
+        "sa": "Samstag",
+        "so": "Sonntag"
+      }
+    }
+  }
+}

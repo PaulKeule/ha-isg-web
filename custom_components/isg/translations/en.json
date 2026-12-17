@@ -1,0 +1,88 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "ISG Web – Stiebel Eltron & Tecalor",
+        "data": {
+          "host": "ISG IP address"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "No device answers at this address. Check the IP address and that the ISG web UI opens in a browser.",
+      "not_isg": "A device answers at this address, but it does not look like an ISG web UI.",
+      "required": "Please enter an IP address."
+    },
+    "abort": {
+      "already_configured": "This ISG is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "pages": {
+        "title": "Select ISG pages",
+        "description": "Which ISG settings pages should appear in Home Assistant? Each page becomes its own device. Deselected pages disappear after saving; their entities remain as 'no longer provided' and can be deleted there. Info values and time programs are always included.",
+        "data": {
+          "pages": "Pages",
+          "extra_pages": "Additional pages (experts, code like 4,0,4)",
+          "auto_discover_enabled": "Read pages automatically on startup",
+          "auto_discover_persist": "Store read pages (fallback if the ISG is unreachable on startup)"
+        }
+      }
+    },
+    "error": {
+      "no_pages": "Please select at least one page."
+    }
+  },
+  "issues": {
+    "isg_unreachable": {
+      "title": "ISG not reachable",
+      "description": "The ISG at {host} has not answered for about {minutes} minutes. Its entities are unavailable meanwhile. Check power and network of the ISG (http://{host}). This notice disappears once the ISG answers again."
+    }
+  },
+  "services": {
+    "set_time_program": {
+      "name": "Set time program",
+      "description": "Sets the time windows of an ISG time program for one or more weekdays and verifies them afterwards.",
+      "fields": {
+        "program": {
+          "name": "Program",
+          "description": "Which time program"
+        },
+        "days": {
+          "name": "Weekdays",
+          "description": "Days the windows apply to"
+        },
+        "windows": {
+          "name": "Time windows",
+          "description": "Up to 3 windows in quarter hours, e.g. 06:00-09:00, 12:00-15:00; 'aus' for none"
+        },
+        "config_entry_id": {
+          "name": "ISG",
+          "description": "Only needed with more than one ISG"
+        }
+      }
+    }
+  },
+  "selector": {
+    "program": {
+      "options": {
+        "heizen_hk1": "Heating HK1",
+        "heizen_hk2": "Heating HK2",
+        "warmwasser": "Hot water",
+        "luefter": "Fan"
+      }
+    },
+    "days": {
+      "options": {
+        "mo": "Monday",
+        "di": "Tuesday",
+        "mi": "Wednesday",
+        "do": "Thursday",
+        "fr": "Friday",
+        "sa": "Saturday",
+        "so": "Sunday"
+      }
+    }
+  }
+}

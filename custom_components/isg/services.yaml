@@ -1,0 +1,31 @@
+set_time_program:
+  fields:
+    program:
+      required: true
+      example: warmwasser
+      selector:
+        select:
+          translation_key: program
+          options:
+            - heizen_hk1
+            - heizen_hk2
+            - warmwasser
+            - luefter
+    days:
+      required: true
+      example: ["mo", "di", "mi", "do", "fr"]
+      selector:
+        select:
+          multiple: true
+          translation_key: days
+          options: ["mo", "di", "mi", "do", "fr", "sa", "so"]
+    windows:
+      required: true
+      example: "06:00-09:00, 12:00-15:00"
+      selector:
+        text:
+    config_entry_id:
+      required: false
+      selector:
+        config_entry:
+          integration: isg
